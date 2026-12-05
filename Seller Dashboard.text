@@ -1,0 +1,498 @@
+ILS – Seller Dashboard
+Muri ILS, Seller ni nyir'igicuruzwa. Ashobora kuba afite inzu, ikibanza, imodoka cyangwa ikindi kintu ashaka kugurisha cyangwa gukodesha.
+
+Dashboard ye igomba kumufasha gushyiraho ibicuruzwa, kureba uko biri gukurikiranywa, kumenya abantu babirebye, kuvugana na Agent umushinzwe, gusaba ubufasha no gukurikirana amafaranga.
+
+Hari itandukaniro rikomeye:
+- Seller: Nyir'igicuruzwa kandi ni we ugishyiraho.
+- Agent: Umuhuza ukurikirana Seller n'ibicuruzwa bye, akanashakira Seller umukiriya.
+- Customer: Umuntu ushaka kugura cyangwa gukodesha.
+Seller agomba kugira Agent umukurikiranira. Agent ashobora kumufasha mu bikorwa, ariko uburenganzira bwo kwemeza listing buguma kuri team ya ILS.
+1. Sidebar nyamukuru ya Seller
+Dushingiye ku byo washyize muri document, sidebar ya Seller nakoresha yaba igizwe n'ibi bice:
+ILS Seller Panel
+Seller
+Overview
+• Dashboard
+My Products
+• All Products
+
+• Add Product
+
+• Pending Approval
+
+• Approved Products
+
+• Rejected Products
+
+• Sold Products
+
+• Rented Products
+My Agent
+• Assigned Agent
+
+• Agent Information
+
+• Agent Messages
+Messages
+• Customer Inquiries
+
+• ILS Messages
+
+• Conversation History
+My Balance
+• Balance Overview
+
+• Listing Fee Payments
+
+• Payment History
+
+• Commission / Earnings
+Support
+• Create Support Request
+
+• My Support Tickets
+
+• Resolved Requests
+Notifications
+• All Notifications
+
+• Product Updates
+
+• Payment Updates
+
+• Agent Updates
+My Profile
+• Personal Information
+
+• KYC Information
+
+• Address & Location
+
+• Profile Photo
+Settings
+• Account Settings
+
+• Password & Security
+
+• Notification Preferences
+Sidebar na sub-navigation byateguwe hashingiwe ku byo Seller akeneye gukora muri ILS.
+2. Overview – Dashboard y'ibanze
+Seller akimara kwinjira, abanza kubona amakuru y'ibicuruzwa yashyizemo n'uko bihagaze.
+A. Summary Cards
+Card	Icyo igaragaza
+Total Products	Ibicuruzwa byose yashyizemo
+Sold Products	Ibicuruzwa byamaze kugurishwa
+Rented Products	Ibicuruzwa byamaze gukodeshwa
+Available Products	Ibicuruzwa bikiri ku isoko
+Pending Approval	Ibicuruzwa bitegereje kwemezwa
+Rejected Products	Ibicuruzwa byanzwe
+Total Views	Incuro ibicuruzwa bye byarebwe
+Listing Fees Paid	Amafaranga amaze kwishyura yo gushyiraho ibicuruzwa
+B. Charts
+- Products Overview: Ibicuruzwa byose, ibyagurishijwe, ibikodeshwa n'ibitaragurishwa.
+- Sale vs Rent: Umubare w'ibicuruzwa byo kugurisha n'ibyo gukodesha.
+- Product Views: Incuro ibicuruzwa bye byagiye birebwa.
+- Monthly Performance: Uko ibicuruzwa bye byagiye byiyongera buri kwezi.
+C. Recent Activities
+Hagaragare:
+- Igicuruzwa gishya yashyizemo.
+- Igicuruzwa cyemejwe.
+- Igicuruzwa cyanzwe n'impamvu.
+- Umuntu wasabye amakuru ku gicuruzwa.
+- Payment nshya yakoze.
+- Ubutumwa Agent cyangwa ILS yamwoherereje.
+3. My Products
+Iki ni cyo gice Seller azajya akoreramo ibicuruzwa bye byose.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+All Products	Ibicuruzwa byose Seller yashyizemo
+Add Product	Kongeramo igicuruzwa gishya
+Pending Approval	Ibicuruzwa bitegereje kwemezwa
+Approved Products	Ibicuruzwa byemejwe kandi biri kuri Client View
+Rejected Products	Ibicuruzwa byanzwe n'impamvu
+Sold Products	Ibicuruzwa byamaze kugurishwa
+Rented Products	Ibicuruzwa byamaze gukodeshwa
+Suspended Products	Ibicuruzwa byahagaritswe
+All Products
+Table igaragaze:
+- Product ID.
+- Ifoto y'igicuruzwa.
+- Product Name.
+- Category.
+- Sale cyangwa Rent.
+- Price.
+- Location.
+- Views.
+- Upload Date.
+- Approval Status.
+- Actions: View, Edit, Delete (iyo yemerewe).
+Iyo Seller akanze View, afungurirwa page yuzuye irimo:
+- Amafoto yose.
+- Izina ry'igicuruzwa.
+- Igiciro.
+- Ibisobanuro.
+- Location na map.
+- Ibyangombwa yashyizemo.
+- Incuro abantu bakirebye.
+- Itariki yashyiriyeho.
+- Agent ugikurikirana.
+- Approval status.
+Iyo record page igomba kugira logo ya ILS, izina rya system, QR Code, Download PDF na Share PDF nk'uko wabisabye muri document.
+4. Add Product – Uburyo Seller azajya ashyiraho igicuruzwa
+Iyi page igomba gukorwa nk'intambwe zikurikirana, kugira ngo Seller atibagirwa amakuru asabwa.
+Product Upload Workflow
+1. Hitamo igikorwa
+   
+   Seller ahitamo Sell cyangwa Rent.
+2. Hitamo Category
+   
+   House, Land, Car cyangwa Other Kind.
+3. Product Information
+   
+   Izina ry'igicuruzwa, igiciro n'amafoto.
+4. Description Editor
+   
+   Page yo kwandikamo ibisobanuro by'igicuruzwa.
+5. Location
+   
+   Country, Province, District, Sector, Cell, Village na map.
+6. Category Details & Documents
+   
+   Ibisabwa byihariye bitewe n'igicuruzwa.
+7. Preview
+   
+   Seller abona amakuru yose yanditse, agire icyo akosora.
+8. Submit & Payment
+   
+   Seller yemeza ko amakuru ari ukuri, akishyura amafaranga asabwa.
+A. Hitamo Sell cyangwa Rent
+- Sell: Igicuruzwa kigenewe kugurishwa burundu.
+- Rent: Igicuruzwa kigenewe gukodeshwa.
+Iyo Seller ahisemo Rent, hagaragara uburyo bwo guhitamo igihe cyo gukodesha:
+- Ku munsi.
+- Ku kwezi.
+- Ku mwaka.
+Agomba no kwerekana igihe ashaka ko igicuruzwa kimara kiboneka ku bakodesha.
+B. Hitamo Category
+- House.
+- Land.
+- Car.
+- Other Kind.
+Category ni yo igena amakuru y'inyongera azasabwa.
+C. Product Information
+Seller yandika:
+- Product Name.
+- Price.
+- Product Photos.
+- Ibisobanuro by'ibanze.
+D. Description Editor
+Nk'uko wabitegetse, iyi editor igomba kuba imeze nka Microsoft Word kandi ikaba reusable mu bindi bice bya ILS.
+
+Igomba kugira:
+- Headings H1 kugeza H6.
+- Font size.
+- Font family.
+- Bold, italic, underline.
+- Text alignment.
+- Lists.
+- Tables.
+- Borders.
+- Insert Image.
+- Guhindura ingano y'ifoto no kuyishyira aho ashaka.
+Ibisobanuro Seller yanditse ni byo bizajya bigaragara kuri Listing Details kuri Client View nyuma yo kwemezwa.
+E. Location
+Seller azuzuza:
+- Country.
+- Province.
+- District.
+- Sector.
+- Cell.
+- Village.
+- Map location.
+F. Category Details & Documents
+Amakuru asabwa ahinduka bitewe na category:
+Category	Amakuru y'inyongera
+House	Ibiranga inzu n'ibyangombwa bisabwa
+Land	UPI, ibyangombwa by'ubutaka
+Car	Ibiranga imodoka n'ibyangombwa byayo
+Other Kind	Amakuru y'icyo gicuruzwa n'inyandiko zijyanye na cyo
+Seller ashyiraho ibyangombwa bisabwa na system, harimo n'amafoto y'inyandiko aho bikenewe.
+G. Preview & Submit
+Mbere yo kohereza, Seller abona page imwereka:
+- Product Name.
+- Category.
+- Price.
+- Amafoto.
+- Description.
+- Location.
+- Documents.
+Ashobora gukanda Edit agahindura amakuru, cyangwa Submit akohereza listing.
+5. Listing Fee Payments
+Iyi ni page yo kwishyuriraho amafaranga yo gushyiraho igicuruzwa.
+
+Nk'uko wanditse muri document:
+SELLING LISTING FEE
+500 Frw
+Ku gicuruzwa cyo kugurisha
+RENTAL LISTING FEE
+300 Frw
+Ku gicuruzwa cyo gukodesha
+Payment page igaragaze:
+- Listing ID.
+- Product Name.
+- Listing Type.
+- Amafaranga asabwa.
+- Payment Method.
+- Konti cyangwa nimero yo kwishyuriraho yashyizweho na Super Admin.
+- Payment Reference.
+- Payment Status.
+Seller amaze kwishyura, system ibika transaction. Team ya ILS igasuzuma payment n'igicuruzwa, ikemeza listing mbere y'uko igaragara kuri Client View.
+
+Icyitonderwa ku 2.5%: Document yawe ivuga ko iyo Seller cyangwa Agent yishyuye, system ikuraho 2.5% nk'amafaranga ya platform, kandi Super Admin ashobora guhindura iyo rate. Ibyo bigomba kugaragara mu payment breakdown no muri transaction records, ntibivangwe na listing fee ya 500 cyangwa 300 Frw.
+6. My Agent
+Kubera ko wasobanuye ko buri Seller agomba kugira Agent umukurikiranira, nakongeramo page yihariye muri Seller Dashboard.
+
+Sub-navigation:
+- Assigned Agent.
+- Assignment Requests.
+- Agent Information.
+- Agent Message Overview.
+- Agent Messages.
+- Agent Activity.
+Assigned Agent
+Seller azajya abona:
+- Izina rya Agent.
+- Ifoto ye.
+- Phone Number.
+- Email.
+- Aho akorera.
+- Itariki Seller yahujwe na we.
+- Status y'ubufasha.
+Agent Activity
+Seller azajya abona ibikorwa Agent yakoze ku bicuruzwa bye, urugero:
+- Yafashije gukosora amakuru y'igicuruzwa.
+- Yakurikiranye inquiry y'umukiriya.
+- Yatanze amakuru kuri Seller.
+- Yafashije guhuza Seller n'umukiriya.
+Agent ashobora kohereza request akoresheje Seller ID, ariko ntahabwa access kugeza Seller ayemeye. Seller ashobora kwemeza cyangwa kwanga request; kwemeza Agent mushya bisimbuza uwari usanzwe ahari. Seller ntahabwa uburenganzira bwo gukora assignment atabanje kwemeza request.
+7. Messages
+Aha Seller azajya avugana na Agent umukurikirana, Customer binyuze muri ILS, cyangwa abakozi ba ILS.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+Agent Message Overview	Imibare n'incamake y'ibiganiro na Agent.
+Agent Messages	Seller abona inbox y'ibiganiro, agahitamo conversation akaganira na Agent mu chat. Ubutumwa, amafoto, audio, voice calls na video calls bikorera muri conversation imwe. Ibiganiro byo hambere birasomwa; kohereza ubutumwa cyangwa guhamagara bisaba Agent uri active.
+Customer Inquiries	Abakiriya bashaka amakuru ku bicuruzwa bye
+ILS Messages	Ubutumwa buvuye ku buyobozi bwa ILS
+Conversation History	Amateka y'ibiganiro
+Iyo Customer abonye igicuruzwa, akanda Contact ILS. ILS imuhuza na Agent ugikurikirana. Agent akavugana na Customer na Seller, abafasha kumvikana ku giciro n'amabwiriza.
+
+Seller agomba kubona status y'ubusabe bw'umukiriya, ariko amakuru yihariye ya Customer akaguma arinzwe.
+Voice na video calls bikoresha PeerJS, PeerJS signaling server, na Google Public STUN. STUN ntishobora kwemeza ko buri firewall cyangwa NAT izemera direct connection; networks zimwe zishobora gukenera TURN server.
+WhatsApp Messages ni inbox ihuriweho na roles, igaragaza contacts zijyanye n'uburenganzira bwa Seller. Add ifungura conversation ako kanya; Agent–Seller ibiganiro bihura n'amateka yari asanzwe ahari. Ubutumwa, amafoto, audio, presence na voice/video calls bikoresha conversation imwe.
+8. My Balance
+Iyi page igaragaza amafaranga ajyanye n'ibikorwa bya Seller.
+
+Sub-navigation:
+- Balance Overview.
+- Listing Fee Payments.
+- Payment History.
+- Earnings.
+- Commission Details.
+Cards:
+- Total Listing Fees Paid.
+- Pending Payments.
+- Completed Payments.
+- Total Sales.
+- Total Rentals.
+Icyitonderwa kuri 0.2%: Mu nyandiko yawe hari aho uvuga ko 0.2% itangwa ku gicuruzwa cyashyizwemo kikemezwa ko cyaguzwe, ariko ntihasobanutse neza niba iyo commission ari iya Agent cyangwa iya Seller. Sinayishyira mu mafaranga Seller yemerewe kugeza icyo gice gisobanutse. Commission ya Agent yo twari twarashyize muri Agent Dashboard.
+9. Support
+Seller ahitamo ubwoko bw'ubufasha muri Create Support Request. Ibyo yahisemo bifungura WhatsApp ifite Support ID n'ubutumwa byateguwe; Seller asuzuma ubutumwa akande Send.
+
+Sub-navigation:
+- Create Support Request.
+- My Support Tickets.
+- Open Requests.
+- Resolved Requests.
+- Support History.
+Super Admin ashyiraho ibibazo/ubwoko bw'ubufasha, Support ID idasubirwamo, E.164 WhatsApp number, n'ama-role abibona muri System Settings → WhatsApp Support. NPS0000 ni ID ya Super Admin isanzwe iboneka kuri roles zose. My Support Tickets n'amateka y'ibisubizo bisigara biboneka.
+10. Notifications
+Sub-navigation:
+- Overview.
+- All Notifications.
+- Product Approval.
+- Product Rejection.
+- Payment Updates.
+- New Customer Inquiry.
+- Agent Updates.
+- Support Replies.
+- Account Updates.
+Urugero:
+- Listing yawe yemejwe.
+- Listing yawe yanze kwemezwa, reba impamvu.
+- Payment yawe yakiriwe.
+- Hari umukiriya ushaka amakuru ku gicuruzwa cyawe.
+- Agent yakohereje ubutumwa.
+11. My Profile
+Sub-navigation:
+- Overview.
+- Personal Information.
+- Profile Photo.
+- KYC Information.
+- Address & Location.
+- Registration Details.
+- Account Status.
+Seller azajya ahindura imyirondoro ye, ashyireho ifoto cyangwa avugurure amakuru yemerewe guhindura.
+
+Amakuru yatanzwe igihe yiyandikishaga agomba kubikwa muri KYC table, nk'uko wabitegetse. Guhindura amakuru y'irangamuntu bigomba gusaba verification.
+12. Settings
+Sub-navigation:
+- Account Settings.
+- Change Password.
+- Two-Factor Authentication.
+- Login Sessions.
+- Notification Preferences.
+- Privacy Settings.
+Seller ashobora guhindura settings za account ye gusa. Ntabwo yemerewe guhindura system fee, logo, system settings cyangwa permissions.
+13. Uko Seller azajya yiyandikisha bwa mbere
+Iyi ni onboarding workflow iri muri document yawe:
+1. Seller Terms & Conditions
+   
+   Super Admin ashyiraho amategeko n'amabwiriza. Seller arabisoma akabyemera.
+2. Guide Video
+   
+   Areba video ya Super Admin imwereka uko ILS ikoreshwa.
+3. Personal Information
+   
+   Full Name, Email, Phone Number, ID cyangwa Passport.
+4. Location
+   
+   Country, Province, District, Sector, Cell na Village.
+5. Information Source
+   
+   Ahitamo aho yamenyeye ILS: Google, Social Media, AI, Agent cyangwa Other. Iyo ahisemo Other, ahabwa aho yandikira.
+6. KYC Verification Information
+   
+   ID/Passport, Passport Photo n'amafoto cyangwa amakuru asabwa mu kwemeza imyirondoro.
+7. Account Security
+   
+   Ashyiraho password kandi akuzuza amakuru yose asabwa.
+8. Review & Submit
+   
+   Areba amakuru yose, akosora aho bibaye ngombwa, akemeza ko ari ukuri akohereza.
+9. Approval
+   
+   Abona ubutumwa ko agomba gutegereza abakozi ba ILS bakemeza account ye. Amaze kwemezwa, ashobora kwinjira muri dashboard.
+14. Uburenganzira bwa Seller
+Igikorwa	Seller
+Kongeramo igicuruzwa	Yego
+Kureba ibicuruzwa bye	Yego
+Guhindura amakuru y'igicuruzwa cye	Yego, iyo byemewe
+Kwemeza listing ye ubwe	Oya
+Kureba Agent umushinzwe	Yego
+Guhindura Agent assignment	Oya
+Kuvugana na Customer binyuze muri ILS	Yego
+Kureba amafaranga yishyuye	Yego
+Guhindura platform fee	Oya
+Guhindura System Settings	Oya
+Kureba ibicuruzwa by'abandi Sellers	Oya, muri dashboard ye
+15. Database structure ya Seller
+Mu kubaka backend, izi relationships ni ingenzi:
+
+Seller
+ ├── SellerProfile
+ ├── SellerKYC
+ ├── SellerAgentAssignment
+ │     ├── sellerId
+ │     ├── agentId
+ │     ├── assignedAt
+ │     └── assignmentStatus
+ │
+ ├── Listings
+ │     ├── sellerId
+ │     ├── category
+ │     ├── listingType
+ │     ├── price
+ │     └── approvalStatus
+ │
+ ├── ListingImages
+ ├── ListingDocuments
+ ├── ListingViews
+ ├── ListingPayments
+ ├── CustomerInquiries
+ ├── Conversations
+ ├── Notifications
+ ├── SupportTickets
+ ├── Transactions
+ └── AuditLogs
+
+Ibi bituma:
+- Seller agira ibicuruzwa byinshi.
+- Seller agira Agent umukurikiranira.
+- Agent ashobora gukurikirana Sellers benshi.
+- Buri listing igira nyirayo uzwi.
+- Customer inquiry ihuzwa na listing, Seller na Agent.
+- Payment zose zibikwa mu mateka.
+- Super Admin abasha gukurikirana ibikorwa byose.
+16. Design ya Seller Dashboard
+ILS Seller Dashboard Preview
+Welcome Back, Seller
+
+Manage your properties and listings.
+My Products
+24
+Sold
+08
+Available
+12
+Total Views
+1,240
+My Products Performance
+M
+T
+W
+T
+F
+S
+S
+Recent Listings
+House for Sale
+Approved
+Land for Rent
+Approved
+Car for Sale
+Approved
+MY ASSIGNED AGENT
+
+Your ILS Agent
+
+Contact your assigned agent for assistance.
+Urugero rw'imiterere ya dashboard; imibare n'amakuru biragaragazwa nk'ibigereranyo gusa.
+Amabara azakurikizwa:
+- Blue: Sidebar, navigation na primary buttons.
+- White: Main page na tables.
+- Green: Success na approved.
+- Yellow: Pending, warning, Back na Cancel.
+- Red: Rejected na errors.
+Buri table igire Search, Filter, Pagination na View. Buri page ibe responsive kandi idafite akajagari. Toast notifications zimare amasegonda 3, kandi nta status codes zigaragare ku mukoresha.
+17. Sidebar ya nyuma ya Seller
+Dore urutonde nakoresha mu kubaka dashboard:
+1. Overview
+2. My Products
+3. My Agent
+4. Messages
+5. My Balance
+6. Support
+7. Notifications
+8. My Profile
+9. Settings
+Umwanzuro: Seller Dashboard igomba kwibanda ku bintu bitatu: gushyiraho no gukurikirana ibicuruzwa bye, gukorana na Agent umushinzwe, no kumenya uko ibicuruzwa bye bihagaze ku isoko.
+
+Ibi bishingiye ku byo washyize muri document ya ILS, cyane cyane onboarding ya Seller, Add Product, amafaranga ya 500/300 Frw, Overview, Support, Notifications, Profile na My Balance. Pasted text.txt
+(urasabwa kujya ushyiramo amacard ahoakenewe kandi amezeneza  akagaragara neza   hejuru ,kandi nahakenewe chart ugakoresha ayuruziga ahobiringobwa ndetse nahagaze  kugirango ajye agaragaza ibintuneza ,ugakora design yaburi page ikaba imezeneza , kandi ugakora system idafite akajagariki ,isaneza ,kandi ntushyiremo ibisobanturo bidakenewe  ukoreshe ibifite umumaro gusa ,kandi system ibe ifite security ,ikindi ibe iri responsive
+
+kandi kuri buri table hazajya haba hariho action iroho akajijo ka view Iyo ukanzeho uhita ubona byose  nibitagaragaye muritable  kandi bikaza biri kuri page imezeneza ifite design itiho logo ya system +name of system   na page ifite amabara neza ya system kandi hasi hari qrcode    byose bimezeneza ,harinakandi kantu kadesign kagaragaza download  kuburyo ushobora guhta ukora download pdf imezeneza igararaza ibyo byose nkuko wakoze view ukabibona ,hakazaho nindi design ya share imezeneza kuburyo umuntu ashobora guhita akora share yiyo pdf imezeneza   igaragara Iyo record neza
+)
+muri buri overview ongeramo ama chart abigaragaza neza  byose   abe afite design nkuko ayo muri dashbord overview ya super admin  ameze  neza

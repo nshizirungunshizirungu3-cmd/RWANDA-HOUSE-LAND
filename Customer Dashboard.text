@@ -1,0 +1,360 @@
+ILS – Customer Dashboard
+Muri ILS, Customer ni umuntu uza gushaka inzu, ikibanza cyangwa imodoka ashaka kugura cyangwa gukodesha. Dashboard ye igomba kumufasha gukurikirana ibyo yashatse, ibyo yasabye amakuruho, ibiganiro yagiranye na ILS cyangwa Agent, n'ibyo yaguze cyangwa yakodesheje.
+
+Itandukaniro ry'ingenzi:
+- Seller: Nyir'igicuruzwa.
+- Agent: Umuhuza ukurikirana igicuruzwa kandi agashakira Seller umukiriya.
+- Customer: Umuntu ushaka kugura cyangwa gukodesha igicuruzwa.
+Customer ntakeneye kubona ibikorwa byo gucunga abandi bantu cyangwa gushyiraho listings. Agomba kubona ibimureba gusa.
+
+Icyitonderwa: Document ya ILS isobanura Client View n'ibyo Super Admin azajya akurikirana kuri Customer, ariko ntisobanura mu buryo burambuye dashboard ya Customer amaze kwinjira. Structure ikurikira ni igitekerezo cyo kuyubaka gihereye kuri ibyo wasobanuye. Pasted text.txt
+
+1. Sidebar ya Customer
+ILS Customer Panel
+Customer
+Overview
+• Dashboard
+Browse Listings
+• All Listings
+
+• Houses
+
+• Land
+
+• Cars
+
+• Other Kind
+
+• For Sale
+
+• For Rent
+My Interests
+• My Inquiries
+
+• My Saved Listings
+
+• Recently Viewed
+My Purchases & Rentals
+• Purchase History
+
+• Rental History
+
+• Active Rentals
+
+• Completed Deals
+Messages
+• Agent Messages
+
+• ILS Support Messages
+Notifications
+• All Notifications
+
+• Listing Updates
+
+• Inquiry Updates
+
+• Deal Updates
+My Profile
+• Personal Information
+
+• KYC Information
+
+• Address & Location
+
+• Profile Photo
+Settings
+• Account Settings
+
+• Password & Security
+
+• Notification Preferences
+Uko sidebar na sub-navigation bya Customer byategurwa.
+2. Overview – Customer Dashboard
+Iyi ni page Customer abanza kubona amaze kwinjira muri account ye.
+A. Summary Cards
+Card	Icyo igaragaza
+My Inquiries	Ibyo yasabye amakuruho
+Active Inquiries	Ibyo agikurikirana
+Pending Responses	Ubutumwa atarabona igisubizo
+Saved Listings	Ibicuruzwa yabikije ngo azabisubiremo
+Recently Viewed	Ibicuruzwa aherutse kureba
+My Purchases	Ibicuruzwa yaguze
+My Rentals	Ibicuruzwa yakodesheje
+Active Rentals	Ibyo agikodesha ubu
+B. Charts
+- My Activity: Uko yagiye akora ubushakashatsi kuri listings.
+- Inquiries Overview: Ibyo yasabye amakuruho n'ibyasubijwe.
+- Purchase vs Rental: Ibyo yaguze n'ibyo yakodesheje.
+- Monthly Activity: Uko ibikorwa bye byagiye bihinduka.
+C. Recent Activities
+Hagaragare:
+- Igicuruzwa aherutse kureba.
+- Ubusabe bushya bwo kumenya amakuru.
+- Igisubizo gishya cya Agent.
+- Igicuruzwa cyahinduriwe igiciro.
+- Amakuru mashya ku gikorwa ari gukurikirana.
+3. Browse Listings
+Aha ni ho Customer azajya ashakira ibicuruzwa byo kugura cyangwa gukodesha.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+All Listings	Ibicuruzwa byose byemejwe
+Houses	Amazu gusa
+Land	Ibibanza gusa
+Cars	Imodoka gusa
+Other Kind	Ibindi byiciro
+For Sale	Ibicuruzwa bigurishwa burundu
+For Rent	Ibicuruzwa bikodeshwa
+Iyo Customer akanze igicuruzwa, afungurirwa page irimo:
+- Amafoto yacyo.
+- Izina ry'igicuruzwa.
+- Igiciro.
+- Buy cyangwa Rent.
+- Location.
+- Ibisobanuro byose.
+- Ibiranga igicuruzwa bitewe na category.
+- Listing ID.
+- Button ya Contact ILS.
+System igomba kwerekana listings zemejwe gusa, kandi ikoreshe lazy loading kugira ngo idapakira ibicuruzwa byose icyarimwe.
+4. My Interests
+Iki gice gifasha Customer gukurikirana ibicuruzwa yashimishijwe na byo.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+My Inquiries	Ibicuruzwa yasabye amakuruho
+My Saved Listings	Ibicuruzwa yabikije kugira ngo azabisubiremo
+Recently Viewed	Ibicuruzwa aherutse kureba
+My Inquiries
+Iyi ni page ikomeye kuko muri ILS Customer ashobora gusaba kuvugana na ILS ku gicuruzwa.
+
+Table igaragaze:
+- Inquiry ID.
+- Listing Photo.
+- Listing Name.
+- Category.
+- Price.
+- Buy/Rent.
+- Agent Assigned.
+- Inquiry Date.
+- Status.
+- Action: View.
+Iyo akanze View, abona:
+- Igicuruzwa yabajijeho.
+- Ubutumwa yanditse.
+- Ibisubizo yahawe.
+- Agent cyangwa umukozi wa ILS umukurikirana.
+- Amateka y'ibiganiro.
+- Aho igikorwa kigeze.
+Status zishobora kuba:
+- Submitted.
+- Under Review.
+- Agent Assigned.
+- Contacted.
+- In Progress.
+- Completed.
+- Cancelled.
+My Saved Listings
+Customer ashobora kubika igicuruzwa ashaka kuzasubiraho nyuma.
+
+Icyitonderwa: Ibi biratandukanye na Favourite yo kuri Client View yawe. Muri document, Favourite isobanura ibicuruzwa bikunzwe kurebwa cyane ugereranije n'ibindi. My Saved Listings yo ni ibicuruzwa Customer ubwe yahisemo kubika. Pasted text.txt
+
+5. My Purchases & Rentals
+Iki gice kigaragaza ibicuruzwa Customer yaguze cyangwa yakodesheje.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+Purchase History	Amateka y'ibyo yaguze
+Rental History	Amateka y'ibyo yakodesheje
+Active Rentals	Ibintu agikodesha
+Completed Deals	Ibikorwa byamaze kurangira
+Cancelled Deals	Ibikorwa byahagaritswe
+Purchase History
+Table igaragaze:
+- Transaction ID.
+- Listing Name.
+- Category.
+- Seller Name.
+- Agent Name.
+- Purchase Price.
+- Transaction Date.
+- Transaction Status.
+- View Details.
+Rental History
+Table igaragaze:
+- Rental ID.
+- Listing Name.
+- Seller.
+- Agent.
+- Rental Price.
+- Rental Period.
+- Start Date.
+- End Date.
+- Rental Status.
+Iyo Customer akanze View, abona amakuru yose y'igikorwa, harimo ibiciro n'amasezerano cyangwa inyandiko zijyanye na cyo iyo zibitswe muri system.
+
+Icyitonderwa: Ibi ni uburyo bwo gukurikirana ibikorwa; document yawe ntiragaragaza ko Customer azajya yishyurira kugura cyangwa gukodesha muri dashboard. Iyo payment workflow izashyirwaho, izakenera gusobanurwa ukwacyo.
+6. Messages
+Aha ni ho Customer azajya aganirira n'abamufasha muri ILS.
+
+Sub-navigation:
+Sub-navigation	Icyo ikora
+Agent Messages	Kuganira na Agent umukurikirana
+ILS Support Messages	Kuganira n'abakozi ba ILS
+Conversation History	Amateka y'ibiganiro
+Urugero: Customer abonye inzu ashaka gukodesha, akanda Contact ILS. Ubutumwa bwe bukagera ku bakozi ba ILS, bakamuhuza na Agent cyangwa bakamufasha kuganira na Seller.
+
+Muri Messages page hazagaragara:
+- Izina ry'uwo baganira.
+- Listing bijyanye na yo.
+- Ubutumwa bwoherejwe.
+- Ubutumwa bwakiriwe.
+- Itariki n'isaha.
+- Message status.
+7. Notifications
+Sub-navigation:
+- All Notifications.
+- Listing Updates.
+- Inquiry Updates.
+- New Messages.
+- Deal Updates.
+- Rental Updates.
+- Account Updates.
+Urugero:
+- Agent yakiriye ubusabe bwawe.
+- Igiciro cy'inzu wari wabitse cyahindutse.
+- Listing wari wabajijeho yemejwe.
+- Agent yaguhaye igisubizo.
+- Igikorwa wari ukurikirana cyageze ku yindi ntambwe.
+8. My Profile
+Sub-navigation:
+Sub-navigation	Icyo ikora
+Personal Information	Amazina, email na phone
+KYC Information	Amakuru y'irangamuntu iyo yasabwe
+Address & Location	Country, Province, District, Sector, Cell, Village
+Profile Photo	Gushyiraho cyangwa guhindura ifoto
+Account Information	Itariki yiyandikishije n'imimerere ya account
+Customer ashobora guhindura amakuru yemerewe, ariko amakuru ya KYC agomba kunyura muri verification igihe ahinduwe.
+9. Settings
+Sub-navigation:
+- Account Settings.
+- Change Password.
+- Two-Factor Authentication.
+- Login Sessions.
+- Notification Preferences.
+- Privacy Settings.
+Customer ashobora guhindura settings za account ye gusa, ntashobora guhindura system settings.
+10. Uko Customer na Agent bazajya bakorana
+Iyi ni workflow y'ingenzi:
+1. Customer ashaka igicuruzwa
+   
+   Ajya kuri House, Land, Car cyangwa Other Kind.
+2. Customer ahitamo igicuruzwa
+   
+   Afungura Listing Details akareba amafoto, igiciro, location n'ibisobanuro.
+3. Customer akanda Contact ILS
+   
+   Yandika ubutumwa busobanura ibyo akeneye.
+4. ILS ihuza Customer na Agent
+   
+   Ubusabe buhabwa Agent ukurikirana icyo gicuruzwa.
+5. Agent avugana na Customer na Seller
+   
+   Abafasha kumvikana ku giciro n'amabwiriza.
+6. Igikorwa kirarangira
+   
+   System ibika ko igicuruzwa cyaguzwe cyangwa cyakodeshejwe, iyo byemejwe.
+11. Uburenganzira bwa Customer
+Igikorwa	Customer
+Gushakisha listings	Yego
+Kureba Listing Details	Yego
+Kubika listings	Yego
+Kohereza Inquiry	Yego
+Kuganira na Agent	Yego
+Kureba ibyo yaguze	Yego
+Kureba ibyo yakodesheje	Yego
+Gushyiraho Listing	Oya
+Kwemeza Listing	Oya
+Guhindura Seller cyangwa Agent	Oya
+Guhindura System Settings	Oya
+Kureba amakuru y'abandi Customers	Oya
+12. Design ya Customer Dashboard
+Customer Dashboard igomba kuba yoroshye kurusha iya Agent na Super Admin kuko Customer aza gushaka igicuruzwa, kuganira n'abamufasha no gukurikirana ibikorwa bye.
+ILS Customer Dashboard Preview
+Welcome Back, Customer
+
+Find your next home, land or car.
+My Inquiries
+08
+Saved Listings
+12
+My Purchases
+02
+My Rentals
+03
+My Recent Inquiries
+House for Rent – Kigali
+In Progress
+Land for Sale – Musanze
+In Progress
+Car for Sale – Toyota
+In Progress
+Recommended Listings
+House for Rent
+Car for Sale
+Urugero rw'uko page ishobora gutunganywa; imibare n'ibicuruzwa ni ibigereranyo gusa.
+Amabara:
+- Sidebar: Blue.
+- Main content: White.
+- Cards: Blue, Green, Yellow na Red.
+- Primary buttons: Blue.
+- Back na Cancel: Yellow.
+- Success notifications: Green.
+- Error notifications: Red.
+- Warning notifications: Yellow.
+Buri table igire Search, Filter, Pagination na View. Iyo Customer akanze View, afungurirwe page yuzuye y'ibicuruzwa cyangwa igikorwa. PDF na QR Code bishobora gukoreshwa ku nyandiko z'ibikorwa bifite amakuru yemejwe.
+13. Database structure ya Customer
+Mu kubaka backend, nakugira inama yo kugira izi tables cyangwa Prisma models:
+
+Customer
+ ├── CustomerProfile
+ ├── CustomerKYC
+ ├── SavedListing
+ │     ├── customerId
+ │     └── listingId
+ │
+ ├── RecentlyViewedListing
+ │     ├── customerId
+ │     └── listingId
+ │
+ ├── CustomerInquiry
+ │     ├── customerId
+ │     ├── listingId
+ │     ├── agentId
+ │     └── inquiryStatus
+ │
+ ├── Conversation
+ │     ├── customerId
+ │     ├── agentId
+ │     └── listingId
+ │
+ ├── PurchaseTransaction
+ ├── RentalTransaction
+ ├── Notification
+ └── AuditLog
+
+Amakuru ya Customer agomba kurindwa ku buryo Customer abona records ze gusa. Agent akabona Customer yamuherewe gukurikirana, naho Super Admin akabona amakuru yose hakurikijwe uburenganzira afite.
+14. Sidebar ya nyuma ya Customer
+Dore structure nakoresha mu kubaka ILS:
+1. Overview
+2. Browse Listings
+3. My Interests
+4. My Purchases & Rentals
+5. Messages
+6. Notifications
+7. My Profile
+8. Settings
+Umwanzuro: Customer Dashboard igomba kwibanda ku bintu bine: gushaka igicuruzwa, kubika ibyo yashimishijwe na byo, kuvugana na Agent cyangwa ILS, no gukurikirana ibyo yaguze cyangwa yakodesheje. Ntigomba kugira ibintu byo gucunga Sellers, Agents cyangwa Listings kuko ibyo ni inshingano z'izindi roles.
+(urasabwa kujya ushyiramo amacard ahoakenewe kandi amezeneza  akagaragara neza   hejuru ,kandi nahakenewe chart ugakoresha ayuruziga ahobiringobwa ndetse nahagaze  kugirango ajye agaragaza ibintuneza ,ugakora design yaburi page ikaba imezeneza , kandi ugakora system idafite akajagariki ,isaneza ,kandi ntushyiremo ibisobanturo bidakenewe  ukoreshe ibifite umumaro gusa ,kandi system ibe ifite security ,ikindi ibe iri responsive
+
+kandi kuri buri table hazajya haba hariho action iroho akajijo ka view Iyo ukanzeho uhita ubona byose  nibitagaragaye muritable  kandi bikaza biri kuri page imezeneza ifite design itiho logo ya system +name of system   na page ifite amabara neza ya system kandi hasi hari qrcode    byose bimezeneza ,harinakandi kantu kadesign kagaragaza download  kuburyo ushobora guhta ukora download pdf imezeneza igararaza ibyo byose nkuko wakoze view ukabibona ,hakazaho nindi design ya share imezeneza kuburyo umuntu ashobora guhita akora share yiyo pdf imezeneza   igaragara Iyo record neza
+)
