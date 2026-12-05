@@ -1,0 +1,975 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AgentStatus {
+  PENDING
+  SHORTLISTED
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum AgentProfileChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum MarketplaceRole {
+  CUSTOMER
+  SELLER
+}
+
+enum PasswordResetAccountType {
+  ADMIN
+  AGENT
+  MARKETPLACE
+}
+
+enum SellerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum ListingCategory {
+  HOUSE
+  LAND
+  CAR
+  OTHER
+}
+
+enum ListingType {
+  SALE
+  RENT
+}
+
+enum RentalBillingPeriod {
+  DAY
+  MONTH
+  YEAR
+}
+
+enum ListingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SOLD
+  RENTED
+  EXPIRED
+  SUSPENDED
+}
+
+enum AssignmentStatus {
+  ACTIVE
+  ENDED
+}
+
+enum SellerAgentAssignmentRequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum ListingMediaKind {
+  PHOTO
+  DOCUMENT
+}
+
+enum ListingDocumentType {
+  PROPERTY_OWNERSHIP
+  LAND_TITLE
+  OCCUPANCY_PERMIT
+  VEHICLE_REGISTRATION
+  OTHER
+}
+
+enum ListingAuditAction {
+  DETAILS_UPDATED
+  MEDIA_UPLOADED
+  MEDIA_DELETED
+}
+
+enum KycStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  BLOCKED
+}
+
+enum PropertyTransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  MANUAL_CASH
+  BANK_TRANSFER
+  MOBILE_MONEY
+  OTHER
+}
+
+enum PaymentPurpose {
+  LISTING_SALE_FEE
+  LISTING_RENTAL_FEE
+  PROPERTY_TRANSACTION
+  OTHER
+}
+
+enum CommissionStatus {
+  PENDING
+  APPROVED
+  PAID
+  VOID
+}
+
+enum CustomerInquiryStatus {
+  OPEN
+  ASSIGNED
+  CLOSED
+}
+
+enum SupportThreadStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum SupportChannel {
+  GUEST
+  CUSTOMER
+  SELLER
+  AGENT
+  DIRECT
+}
+
+enum MessageAuthorType {
+  GUEST
+  CUSTOMER
+  SELLER
+  AGENT
+  ADMIN
+}
+
+enum SupportVoiceCallStatus {
+  RINGING
+  ACTIVE
+  REJECTED
+  ENDED
+  MISSED
+}
+
+enum SupportCallMediaMode {
+  AUDIO
+  VIDEO
+}
+
+enum SupportVoiceCallSignalKind {
+  OFFER
+  ANSWER
+  ICE_CANDIDATE
+}
+
+enum EmailDeliveryStatus {
+  NOT_REQUIRED
+  PENDING
+  SENT
+  FAILED
+}
+
+model AdminUser {
+  id                          String                      @id @default(cuid())
+  publicId                    String                      @unique @default(dbgenerated("generate_system_public_id()"))
+  name                        String
+  email                       String                      @unique
+  phone                       String?                     @unique
+  passwordHash                String
+  mfaSecretEncrypted          String?
+  mfaEnrolledAt               DateTime?
+  mfaLastTotpStep             BigInt?
+  createdAt                   DateTime                    @default(now())
+  updatedAt                   DateTime                    @updatedAt
+  sessions                    AdminSession[]
+  listingStatusChanges        ListingStatusHistory[]
+  sellerStatusChanges         SellerStatusHistory[]
+  agentStatusChanges          AgentStatusHistory[]
+  sellerAssignments           SellerAgentAssignment[]
+  listingMediaUploads         ListingMedia[]
+  reviewedAgentProfileChanges AgentProfileChangeRequest[] @relation("AgentProfileChangeReviewer")
+  listingAuditLogs            ListingAuditLog[]
+  recordedPayments            Payment[]                   @relation("PaymentRecordedBy")
+  completedTransactions       PropertyTransaction[]       @relation("TransactionCompletedBy")
+  reviewedKycRecords          KycRecord[]                 @relation("KycReviewedBy")
+  assignedThreads             SupportThread[]             @relation("ThreadAssignedAdmin")
+  adminMessages               SupportMessage[]            @relation("MessageAdminAuthor")
+  roles                       AdminRoleAssignment[]
+  updatedSettings             SystemSetting[]             @relation("SettingUpdatedBy")
+  auditEvents                 AdminAuditEvent[]
+  mfaChallenges               AdminMfaChallenge[]
+}
+
+model AgentProfileChangeRequest {
+  id                String                   @id @default(cuid())
+  publicId          String                   @unique @default(dbgenerated("generate_system_public_id()"))
+  agentId           String
+  agent             Agent                    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  activeAgentId     String?                  @unique
+  requestedChanges  Json
+  reason            String
+  status            AgentProfileChangeStatus @default(PENDING)
+  reviewedByAdminId String?
+  reviewedByAdmin   AdminUser?               @relation("AgentProfileChangeReviewer", fields: [reviewedByAdminId], references: [id], onDelete: SetNull)
+  reviewNote        String?
+  createdAt         DateTime                 @default(now())
+  reviewedAt        DateTime?
+
+  @@index([agentId, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model AdminSession {
+  id            String    @id @default(cuid())
+  tokenHash     String    @unique
+  adminId       String
+  admin         AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  mfaVerifiedAt DateTime?
+  expiresAt     DateTime
+  createdAt     DateTime  @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model AdminMfaChallenge {
+  id            String    @id @default(cuid())
+  tokenHash     String    @unique
+  adminId       String
+  admin         AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  mode          String
+  pendingSecret String?
+  attempts      Int       @default(0)
+  expiresAt     DateTime
+  createdAt     DateTime  @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model MarketplaceUser {
+  id                      String                   @id @default(cuid())
+  publicId                String                   @unique @default(dbgenerated("generate_system_public_id()"))
+  name                    String
+  email                   String?                  @unique
+  phone                   String?                  @unique
+  passwordHash            String?
+  role                    MarketplaceRole          @default(CUSTOMER)
+  sellerStatus            SellerStatus?
+  country                 String?
+  province                String?
+  district                String?
+  sector                  String?
+  cell                    String?
+  village                 String?
+  latitude                Float?
+  longitude               Float?
+  profilePhotoBytes       Bytes?
+  profilePhotoMimeType    String?
+  notificationPreferences Json?
+  isActive                Boolean                  @default(true)
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  sessions                MarketplaceUserSession[]
+  savedListings           CustomerSavedListing[]
+  recentlyViewedListings  CustomerRecentlyViewedListing[]
+  listings                Listing[]                @relation("ListingSeller")
+  assignments             SellerAgentAssignment[]
+  agentAssignmentRequests SellerAgentAssignmentRequest[] @relation("SellerAssignmentRequests")
+  sellerStatusHistory     SellerStatusHistory[]
+  kycRecords              KycRecord[]
+  payments                Payment[]                @relation("PaymentPayer")
+  customerInquiries       CustomerInquiry[]
+  transactionsAsSeller    PropertyTransaction[]    @relation("TransactionSeller")
+  transactionsAsCustomer  PropertyTransaction[]    @relation("TransactionCustomer")
+  supportThreads          SupportThread[]
+  sellerSupportThreads    SupportThread[]          @relation("SupportSeller")
+  supportMessages         SupportMessage[]         @relation("MessageMarketplaceAuthor")
+  uploadedSupportAttachments SupportAttachment[]   @relation("SellerUploadedSupportAttachments")
+
+  @@index([role, sellerStatus])
+}
+
+model MarketplaceUserSession {
+  id        String          @id @default(cuid())
+  tokenHash String          @unique
+  userId    String
+  user      MarketplaceUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime        @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Agent {
+  id                         String                      @id @default(cuid())
+  publicId                   String                      @unique @default(dbgenerated("generate_agent_public_id()"))
+  name                       String
+  email                      String?                     @unique
+  phone                      String?                     @unique
+  passwordHash               String?
+  mfaSecretEncrypted         String?
+  mfaEnrolledAt              DateTime?
+  mfaLastTotpStep            BigInt?
+  status                     AgentStatus                 @default(PENDING)
+  createdAt                  DateTime                    @default(now())
+  sessions                   AgentSession[]
+  mfaChallenges              AgentMfaChallenge[]
+  listings                   Listing[]                   @relation("ListingAgent")
+  assignments                SellerAgentAssignment[]
+  sellerAssignmentRequests   SellerAgentAssignmentRequest[] @relation("AgentAssignmentRequests")
+  statusHistory              AgentStatusHistory[]
+  country                    String?
+  province                   String?
+  district                   String?
+  sector                     String?
+  cell                       String?
+  village                    String?
+  referralSource             String?
+  profilePhotoUrl            String?
+  profilePhotoBytes          Bytes?
+  profilePhotoMimeType       String?
+  latitude                   Float?
+  longitude                  Float?
+  notificationPreferences    Json?
+  isActive                   Boolean                     @default(true)
+  profileChangeRequests      AgentProfileChangeRequest[]
+  kycRecords                 KycRecord[]
+  customerInquiries          CustomerInquiry[]
+  transactionsAsAgent        PropertyTransaction[]       @relation("TransactionAgent")
+  commissions                AgentCommission[]
+  supportThreads             SupportThread[]
+  supportMessages            SupportMessage[]            @relation("MessageAgentAuthor")
+  followUps                  AgentFollowUp[]
+  uploadedSupportAttachments SupportAttachment[]   @relation("AgentUploadedSupportAttachments")
+  listingMediaUploads        ListingMedia[]              @relation("ListingMediaAgent")
+}
+
+model AgentSession {
+  id            String    @id @default(cuid())
+  publicId      String    @unique @default(dbgenerated("generate_system_public_id()"))
+  tokenHash     String    @unique
+  agentId       String
+  agent         Agent     @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  mfaVerifiedAt DateTime?
+  expiresAt     DateTime
+  createdAt     DateTime  @default(now())
+
+  @@index([agentId])
+  @@index([expiresAt])
+}
+
+model AgentMfaChallenge {
+  id            String   @id @default(cuid())
+  tokenHash     String   @unique
+  agentId       String
+  agent         Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  mode          String
+  pendingSecret String?
+  attempts      Int      @default(0)
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([agentId])
+  @@index([expiresAt])
+}
+
+model HumanCheckChallenge {
+  id         String   @id
+  answerHash String
+  attempts   Int      @default(0)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model PasswordResetChallenge {
+  id                  String                    @id @default(cuid())
+  tokenHash           String                    @unique
+  emailHash           String
+  ipHash              String?
+  accountType         PasswordResetAccountType?
+  accountId           String?
+  codeHash            String
+  attempts            Int                       @default(0)
+  expiresAt           DateTime
+  verifiedAt          DateTime?
+  resetTokenHash      String?                   @unique
+  resetTokenExpiresAt DateTime?
+  consumedAt          DateTime?
+  createdAt           DateTime                  @default(now())
+
+  @@index([emailHash, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([expiresAt])
+}
+
+model Listing {
+  id                String                 @id @default(cuid())
+  publicId          String                 @unique @default(dbgenerated("generate_system_public_id()"))
+  title             String
+  description       String?
+  category          ListingCategory?
+  listingType       ListingType?
+  rentalPeriod      RentalBillingPeriod?
+  availableFrom     DateTime?
+  availableUntil    DateTime?
+  categoryDetails   String?                @db.Text
+  houseFeatures     Json?                  @db.JsonB
+  landUpi           String?                @db.VarChar(100)
+  price             Decimal?               @db.Decimal(16, 2)
+  location          String?
+  latitude          Float?
+  longitude         Float?
+  imageUrls         String[]               @default([])
+  viewCount         Int                    @default(0)
+  status            ListingStatus          @default(PENDING)
+  sellerId          String?
+  seller            MarketplaceUser?       @relation("ListingSeller", fields: [sellerId], references: [id], onDelete: Restrict)
+  assignedAgentId   String?
+  assignedAgent     Agent?                 @relation("ListingAgent", fields: [assignedAgentId], references: [id], onDelete: SetNull)
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  statusHistory     ListingStatusHistory[]
+  media             ListingMedia[]
+  activityHistory   ListingAuditLog[]
+  customerInquiries CustomerInquiry[]
+  customerSaves    CustomerSavedListing[]
+  customerViews    CustomerRecentlyViewedListing[]
+  transactions      PropertyTransaction[]
+  payments          Payment[]
+  supportThreads    SupportThread[]
+
+  @@index([status, createdAt])
+  @@index([sellerId])
+  @@index([assignedAgentId])
+}
+
+model ListingStatusHistory {
+  id         String         @id @default(cuid())
+  listingId  String
+  listing    Listing        @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  adminId    String
+  admin      AdminUser      @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  fromStatus ListingStatus?
+  toStatus   ListingStatus
+  reason     String?
+  createdAt  DateTime       @default(now())
+
+  @@index([listingId, createdAt])
+  @@index([adminId])
+}
+
+model ListingMedia {
+  id                String               @id @default(cuid())
+  listingId         String
+  listing           Listing              @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  kind              ListingMediaKind
+  documentType      ListingDocumentType?
+  fileName          String
+  mimeType          String
+  size              Int
+  content           Bytes
+  uploadedByAdminId String?
+  uploadedByAdmin   AdminUser?           @relation(fields: [uploadedByAdminId], references: [id], onDelete: SetNull)
+  uploadedByAgentId String?
+  uploadedByAgent   Agent?               @relation("ListingMediaAgent", fields: [uploadedByAgentId], references: [id], onDelete: Cascade)
+  createdAt         DateTime             @default(now())
+
+  @@index([listingId, kind, createdAt])
+  @@index([uploadedByAdminId])
+  @@index([uploadedByAgentId])
+}
+
+model CustomerSavedListing {
+  id         String          @id @default(cuid())
+  customerId String
+  customer   MarketplaceUser @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  listingId  String
+  listing    Listing         @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt  DateTime        @default(now())
+
+  @@unique([customerId, listingId])
+  @@index([customerId, createdAt])
+  @@index([listingId])
+}
+
+model CustomerRecentlyViewedListing {
+  id           String          @id @default(cuid())
+  customerId   String
+  customer     MarketplaceUser @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  listingId    String
+  listing      Listing         @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  firstViewedAt DateTime        @default(now())
+  lastViewedAt  DateTime        @default(now())
+  viewCount     Int             @default(1)
+
+  @@unique([customerId, listingId])
+  @@index([customerId, lastViewedAt])
+  @@index([listingId])
+}
+
+model ListingAuditLog {
+  id          String             @id @default(cuid())
+  listingId   String
+  listing     Listing            @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  adminId     String
+  admin       AdminUser          @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  action      ListingAuditAction
+  description String
+  createdAt   DateTime           @default(now())
+
+  @@index([listingId, createdAt])
+  @@index([adminId])
+}
+
+model SellerStatusHistory {
+  id         String          @id @default(cuid())
+  sellerId   String
+  seller     MarketplaceUser @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  adminId    String
+  admin      AdminUser       @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  fromStatus SellerStatus?
+  toStatus   SellerStatus
+  reason     String?
+  createdAt  DateTime        @default(now())
+
+  @@index([sellerId, createdAt])
+  @@index([adminId])
+}
+
+model AgentStatusHistory {
+  id         String       @id @default(cuid())
+  agentId    String
+  agent      Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  adminId    String
+  admin      AdminUser    @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  fromStatus AgentStatus?
+  toStatus   AgentStatus
+  reason     String?
+  createdAt  DateTime     @default(now())
+
+  @@index([agentId, createdAt])
+  @@index([adminId])
+}
+
+model SellerAgentAssignment {
+  id                String           @id @default(cuid())
+  publicId          String           @unique @default(dbgenerated("generate_system_public_id()"))
+  sellerId          String
+  seller            MarketplaceUser  @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+  agentId           String
+  agent             Agent            @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  assignedByAdminId String?
+  assignedByAdmin   AdminUser?       @relation(fields: [assignedByAdminId], references: [id], onDelete: SetNull)
+  status            AssignmentStatus @default(ACTIVE)
+  assignedAt        DateTime         @default(now())
+  endedAt           DateTime?
+  followUps         AgentFollowUp[]
+
+  @@index([sellerId, status])
+  @@index([agentId, status])
+  @@index([assignedByAdminId])
+}
+
+model SellerAgentAssignmentRequest {
+  id          String                              @id @default(cuid())
+  sellerId    String
+  seller      MarketplaceUser                     @relation("SellerAssignmentRequests", fields: [sellerId], references: [id], onDelete: Cascade)
+  agentId     String
+  agent       Agent                               @relation("AgentAssignmentRequests", fields: [agentId], references: [id], onDelete: Cascade)
+  status      SellerAgentAssignmentRequestStatus  @default(PENDING)
+  requestedAt DateTime                            @default(now())
+  respondedAt DateTime?
+
+  @@index([sellerId, status, requestedAt])
+  @@index([agentId, status, requestedAt])
+}
+
+model KycRecord {
+  id                String           @id @default(cuid())
+  publicId          String           @unique @default(dbgenerated("generate_system_public_id()"))
+  marketplaceUserId String?
+  marketplaceUser   MarketplaceUser? @relation(fields: [marketplaceUserId], references: [id], onDelete: Cascade)
+  agentId           String?
+  agent             Agent?           @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  status            KycStatus        @default(PENDING)
+  legalName         String?
+  documentType      String?
+  documentNumber    String?
+  country           String?
+  reviewerNotes     String?
+  reviewedByAdminId String?
+  reviewedByAdmin   AdminUser?       @relation("KycReviewedBy", fields: [reviewedByAdminId], references: [id], onDelete: SetNull)
+  submittedAt       DateTime         @default(now())
+  reviewedAt        DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  documents         KycDocument[]
+
+  @@unique([marketplaceUserId])
+  @@unique([agentId])
+  @@index([status, submittedAt])
+  @@index([reviewedByAdminId])
+}
+
+model KycDocument {
+  id          String    @id @default(cuid())
+  kycRecordId String
+  kycRecord   KycRecord @relation(fields: [kycRecordId], references: [id], onDelete: Cascade)
+  fileName    String
+  mimeType    String
+  size        Int
+  content     Bytes
+  createdAt   DateTime  @default(now())
+
+  @@index([kycRecordId, createdAt])
+}
+
+model CustomerInquiry {
+  id              String                @id @default(cuid())
+  publicId        String                @unique @default(dbgenerated("generate_system_public_id()"))
+  customerId      String?
+  customer        MarketplaceUser?      @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  listingId       String?
+  listing         Listing?              @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  assignedAgentId String?
+  assignedAgent   Agent?                @relation(fields: [assignedAgentId], references: [id], onDelete: SetNull)
+  followUps       AgentFollowUp[]
+  guestName       String?
+  guestEmail      String?
+  guestPhone      String?
+  message         String
+  status          CustomerInquiryStatus @default(OPEN)
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([customerId, createdAt])
+  @@index([listingId, createdAt])
+  @@index([assignedAgentId, status])
+  @@index([status, createdAt])
+}
+
+model AgentFollowUp {
+  id                 String                 @id @default(cuid())
+  publicId           String                 @unique @default(dbgenerated("generate_system_public_id()"))
+  agentId            String
+  agent              Agent                  @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  sellerAssignmentId String?
+  sellerAssignment   SellerAgentAssignment? @relation(fields: [sellerAssignmentId], references: [id], onDelete: SetNull)
+  customerInquiryId  String?
+  customerInquiry    CustomerInquiry?       @relation(fields: [customerInquiryId], references: [id], onDelete: SetNull)
+  note               String
+  dueAt              DateTime
+  completedAt        DateTime?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  @@index([agentId, dueAt, completedAt])
+  @@index([sellerAssignmentId, dueAt])
+  @@index([customerInquiryId, dueAt])
+}
+
+model PropertyTransaction {
+  id                 String                    @id @default(cuid())
+  publicId           String                    @unique @default(dbgenerated("generate_system_public_id()"))
+  listingId          String
+  listing            Listing                   @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  sellerId           String?
+  seller             MarketplaceUser?          @relation("TransactionSeller", fields: [sellerId], references: [id], onDelete: SetNull)
+  agentId            String?
+  agent              Agent?                    @relation("TransactionAgent", fields: [agentId], references: [id], onDelete: SetNull)
+  customerId         String?
+  customer           MarketplaceUser?          @relation("TransactionCustomer", fields: [customerId], references: [id], onDelete: SetNull)
+  transactionType    ListingType
+  amount             Decimal                   @db.Decimal(16, 2)
+  platformFeeRate    Decimal                   @default(2.5) @db.Decimal(5, 2)
+  platformFee        Decimal                   @default(0) @db.Decimal(16, 2)
+  commissionRate     Decimal?                  @db.Decimal(5, 2)
+  commissionAmount   Decimal?                  @db.Decimal(16, 2)
+  commissionBasis    String?
+  status             PropertyTransactionStatus @default(PENDING)
+  completionNotes    String?
+  completedByAdminId String?
+  completedByAdmin   AdminUser?                @relation("TransactionCompletedBy", fields: [completedByAdminId], references: [id], onDelete: SetNull)
+  completedAt        DateTime?
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  payments           Payment[]
+  commission         AgentCommission?
+
+  @@index([status, createdAt])
+  @@index([listingId, status])
+  @@index([sellerId, status])
+  @@index([agentId, status])
+  @@index([customerId, status])
+}
+
+model Payment {
+  id                String               @id @default(cuid())
+  publicId          String               @unique @default(dbgenerated("generate_system_public_id()"))
+  payerId           String?
+  payer             MarketplaceUser?     @relation("PaymentPayer", fields: [payerId], references: [id], onDelete: SetNull)
+  listingId         String?
+  listing           Listing?             @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  transactionId     String?
+  transaction       PropertyTransaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  purpose           PaymentPurpose
+  amount            Decimal              @db.Decimal(16, 2)
+  currency          String               @default("RWF")
+  method            PaymentMethod        @default(OTHER)
+  status            PaymentStatus        @default(PENDING)
+  reference         String?
+  notes             String?
+  recordedByAdminId String?
+  recordedByAdmin   AdminUser?           @relation("PaymentRecordedBy", fields: [recordedByAdminId], references: [id], onDelete: SetNull)
+  paidAt            DateTime?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([purpose, status])
+  @@index([payerId, createdAt])
+  @@index([listingId, createdAt])
+  @@index([transactionId])
+}
+
+model AgentCommission {
+  id            String              @id @default(cuid())
+  publicId      String              @unique @default(dbgenerated("generate_system_public_id()"))
+  transactionId String              @unique
+  transaction   PropertyTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  agentId       String
+  agent         Agent               @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  rate          Decimal             @db.Decimal(5, 2)
+  basis         String
+  amount        Decimal             @db.Decimal(16, 2)
+  status        CommissionStatus    @default(PENDING)
+  paymentNote   String?
+  paidAt        DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([agentId, status])
+  @@index([status, createdAt])
+}
+
+model SupportThread {
+  id              String              @id @default(cuid())
+  publicId        String              @unique @default(dbgenerated("generate_system_public_id()"))
+  channel         SupportChannel
+  directKey       String?             @unique
+  status          SupportThreadStatus @default(OPEN)
+  subject         String
+  guestName       String?
+  guestEmail      String?
+  guestPhone      String?
+  guestAccessTokenHash String?
+  guestAccessExpiresAt DateTime?
+  customerId      String?
+  customer        MarketplaceUser?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  sellerId        String?
+  seller          MarketplaceUser?    @relation("SupportSeller", fields: [sellerId], references: [id], onDelete: SetNull)
+  agentId         String?
+  agent           Agent?              @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  listingId       String?
+  listing         Listing?            @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  assignedAdminId String?
+  assignedAdmin   AdminUser?          @relation("ThreadAssignedAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  messages        SupportMessage[]
+  attachments     SupportAttachment[]
+  presences       SupportPresence[]
+  voiceCalls      SupportVoiceCall[]
+
+  @@index([status, updatedAt])
+  @@index([channel, status])
+  @@index([customerId, updatedAt])
+  @@index([sellerId, updatedAt])
+  @@index([agentId, updatedAt])
+  @@index([assignedAdminId, status])
+  @@index([guestAccessTokenHash, guestAccessExpiresAt])
+}
+
+model SupportAttachment {
+  id                  String          @id @default(cuid())
+  threadId            String
+  thread              SupportThread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  messageId           String?
+  message             SupportMessage? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  uploadedByAgentId   String?
+  uploadedByAgent     Agent?           @relation("AgentUploadedSupportAttachments", fields: [uploadedByAgentId], references: [id], onDelete: Cascade)
+  uploadedBySellerId  String?
+  uploadedBySeller    MarketplaceUser? @relation("SellerUploadedSupportAttachments", fields: [uploadedBySellerId], references: [id], onDelete: Cascade)
+  objectKey           String           @unique
+  fileName            String
+  mimeType            String
+  size                Int
+  createdAt           DateTime         @default(now())
+
+  @@index([threadId, createdAt])
+  @@index([messageId])
+  @@index([uploadedByAgentId])
+  @@index([uploadedBySellerId])
+}
+
+model SupportMessage {
+  id                String              @id @default(cuid())
+  threadId          String
+  thread            SupportThread       @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  authorType        MessageAuthorType
+  adminId           String?
+  admin             AdminUser?          @relation("MessageAdminAuthor", fields: [adminId], references: [id], onDelete: SetNull)
+  marketplaceUserId String?
+  marketplaceUser   MarketplaceUser?    @relation("MessageMarketplaceAuthor", fields: [marketplaceUserId], references: [id], onDelete: SetNull)
+  agentId           String?
+  agent             Agent?              @relation("MessageAgentAuthor", fields: [agentId], references: [id], onDelete: SetNull)
+  guestName         String?
+  guestEmail        String?
+  body              String
+  emailStatus       EmailDeliveryStatus @default(NOT_REQUIRED)
+  emailError        String?
+  emailSentAt       DateTime?
+  createdAt         DateTime            @default(now())
+  attachments       SupportAttachment[]
+
+  @@index([threadId, createdAt])
+  @@index([emailStatus, createdAt])
+}
+
+model SupportPresence {
+  id              String        @id @default(cuid())
+  threadId        String
+  thread          SupportThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  participantKey  String
+  peerId          String?
+  isTyping        Boolean       @default(false)
+  lastSeenAt      DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@unique([threadId, participantKey])
+  @@index([threadId, lastSeenAt])
+}
+
+model SupportVoiceCall {
+  id          String                  @id @default(cuid())
+  threadId    String
+  thread      SupportThread           @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  callerKey   String
+  calleeKey   String
+  status      SupportVoiceCallStatus  @default(RINGING)
+  mediaMode   SupportCallMediaMode    @default(AUDIO)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  endedAt     DateTime?
+  signals     SupportVoiceCallSignal[]
+
+  @@index([threadId, status, createdAt])
+}
+
+model SupportVoiceCallSignal {
+  id        String                     @id @default(cuid())
+  callId    String
+  call      SupportVoiceCall           @relation(fields: [callId], references: [id], onDelete: Cascade)
+  senderKey String
+  kind      SupportVoiceCallSignalKind
+  payload   Json
+  createdAt DateTime                   @default(now())
+
+  @@index([callId, createdAt])
+}
+
+model AdminRole {
+  id          String                @id @default(cuid())
+  name        String                @unique
+  description String?
+  isSystem    Boolean               @default(false)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  admins      AdminRoleAssignment[]
+  permissions AdminRolePermission[]
+}
+
+model AdminPermission {
+  id          String                @id @default(cuid())
+  key         String                @unique
+  description String
+  roles       AdminRolePermission[]
+}
+
+model AdminRoleAssignment {
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  roleId    String
+  role      AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@id([adminId, roleId])
+  @@index([roleId])
+}
+
+model AdminRolePermission {
+  roleId       String
+  role         AdminRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permissionId String
+  permission   AdminPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model SystemSetting {
+  key              String     @id
+  value            String
+  updatedByAdminId String?
+  updatedByAdmin   AdminUser? @relation("SettingUpdatedBy", fields: [updatedByAdminId], references: [id], onDelete: SetNull)
+  updatedAt        DateTime   @updatedAt
+
+  @@index([updatedByAdminId])
+}
+
+model AdminAuditEvent {
+  id           String     @id @default(cuid())
+  publicId     String     @unique @default(dbgenerated("generate_system_public_id()"))
+  adminId      String?
+  admin        AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  actorName    String?
+  action       String
+  resourceType String
+  resourceId   String?
+  details      Json?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime   @default(now())
+
+  @@index([adminId, createdAt])
+  @@index([action, createdAt])
+  @@index([resourceType, resourceId])
+}
