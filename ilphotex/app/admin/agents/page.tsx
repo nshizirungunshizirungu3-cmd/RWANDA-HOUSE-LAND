@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { hasAdminPermission } from "@/lib/admin-permissions";
 import { getAdminSession } from "@/lib/admin-auth";
 import { getPrisma } from "@/lib/prisma";
@@ -1741,5 +1742,15 @@ async function AgentManagement({
 }
 
 export default function AgentsPage(props: { searchParams: SearchParams }) {
-  return <AgentManagement searchParams={props.searchParams} />;
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
+          Loading agent management…
+        </main>
+      }
+    >
+      <AgentManagement searchParams={props.searchParams} />
+    </Suspense>
+  );
 }

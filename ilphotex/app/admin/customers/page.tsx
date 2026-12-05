@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 import { getAdminSession } from "@/lib/admin-auth";
 import { hasAdminPermission } from "@/lib/admin-permissions";
 import { getPrisma } from "@/lib/prisma";
@@ -933,5 +934,15 @@ async function CustomerManagement({
 }
 
 export default function CustomersPage(props: { searchParams: SearchParams }) {
-  return <CustomerManagement searchParams={props.searchParams} />;
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
+          Loading customer management…
+        </main>
+      }
+    >
+      <CustomerManagement searchParams={props.searchParams} />
+    </Suspense>
+  );
 }
